@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>North & Found</title>
+  <style>
+    :root {
+      --ink: #171715;
+      --muted: #77766f;
+      --paper: #f7f6f2;
+      --white: #ffffff;
+      --line: #dfddd5;
+      --accent: #d9ff43;
+      --dark: #20211d;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .announcement { height: 34px; display: grid; place-items: center; background: var(--dark); color: white; font-size: 12px; letter-spacing: .08em; }
+    .nav { height: 76px; max-width: 1280px; margin: auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: Georgia, serif; font-size: 23px; font-weight: 700; }
+    .brand-mark { width: 28px; height: 28px; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; }
+    .brand-mark::after { content: ""; width: 10px; height: 10px; border: 1.5px solid var(--ink); border-radius: 50%; }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; }
+    .nav-links a:first-child { border-bottom: 1px solid var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; position: relative; }
+    .icon-button:hover { background: #ebeae4; }
+    .cart-count { position: absolute; top: 3px; right: 1px; min-width: 17px; height: 17px; border-radius: 20px; background: var(--ink); color: white; font-size: 10px; display: grid; place-items: center; }
+
+    main { max-width: 1280px; margin: auto; padding: 0 32px 64px; }
+    .hero { min-height: 520px; border-radius: 4px; overflow: hidden; display: grid; grid-template-columns: 44% 56%; background: #dfe7dc; }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 64px 8% 64px 12%; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 700; }
+    .hero h1 { margin: 18px 0 18px; max-width: 520px; font-family: Georgia, serif; font-size: clamp(48px, 6vw, 82px); line-height: .92; letter-spacing: -.045em; font-weight: 600; }
+    .hero p { max-width: 430px; color: #565851; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 18px; }
+    .primary, .secondary { height: 48px; border-radius: 2px; padding: 0 22px; border: 1px solid var(--ink); font-size: 13px; font-weight: 700; }
+    .primary { background: var(--ink); color: white; }
+    .secondary { background: transparent; }
+    .hero-visual { min-height: 520px; position: relative; display: grid; place-items: center; background: radial-gradient(circle at 58% 48%, #f1f2e8 0 20%, #ccd8c6 21% 44%, #dfe7dc 45%); overflow: hidden; }
+    .product-orb { width: min(390px, 70%); aspect-ratio: 1; border-radius: 50%; background: #becbb7; box-shadow: inset -28px -20px 50px rgba(70,82,61,.12); display: grid; place-items: center; }
+    .orb-inner { width: 58%; height: 58%; border-radius: 50%; background: #eeefe6; border: 1px solid rgba(23,23,21,.08); display: grid; place-items: center; text-align: center; padding: 34px; }
+    .orb-inner strong { display: block; font-family: Georgia, serif; font-size: 28px; line-height: 1.05; }
+    .orb-inner span { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .live-tag { position: absolute; right: 24px; bottom: 24px; background: var(--accent); border: 1px solid var(--ink); padding: 10px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+
+    .toolbar { display: flex; align-items: center; justify-content: space-between; margin: 54px 0 22px; }
+    .toolbar h2 { margin: 0; font-family: Georgia, serif; font-size: 38px; }
+    .filters { display: flex; gap: 8px; }
+    .filter { border: 1px solid var(--line); background: var(--white); height: 38px; padding: 0 14px; border-radius: 30px; color: var(--muted); font-size: 12px; }
+    .filter.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { min-width: 0; }
+    .card-image { aspect-ratio: 4 / 4.8; background: #ecebe5; position: relative; overflow: hidden; display: grid; place-items: center; }
+    .card-image::before { content: ""; position: absolute; width: 58%; aspect-ratio: 1; border-radius: 50%; background: var(--card-color, #d8dcd1); }
+    .shape { position: relative; z-index: 1; width: 44%; height: 50%; border: 1px solid rgba(23,23,21,.32); background: rgba(255,255,255,.5); transform: rotate(-7deg); display: grid; place-items: center; font-family: Georgia, serif; font-size: 18px; text-align: center; padding: 12px; box-shadow: 12px 16px 30px rgba(23,23,21,.08); }
+    .card:nth-child(2) .shape { border-radius: 50% 50% 8% 8%; transform: rotate(8deg); }
+    .card:nth-child(3) .shape { width: 52%; height: 38%; border-radius: 50%; }
+    .card:nth-child(4) .shape { height: 52%; width: 38%; transform: rotate(14deg); }
+    .card-badge { position: absolute; z-index: 2; top: 12px; left: 12px; background: white; border-radius: 20px; padding: 7px 10px; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+    .add-button { position: absolute; z-index: 3; right: 12px; bottom: 12px; width: 42px; height: 42px; border: 0; border-radius: 50%; background: white; font-size: 22px; transition: .2s ease; }
+    .add-button:hover { background: var(--ink); color: white; transform: rotate(90deg); }
+    .card-meta { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; }
+    .card-name { font-family: Georgia, serif; font-size: 17px; }
+    .card-category { margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .card-price { font-size: 14px; font-weight: 700; }
+
+    .toast { position: fixed; right: 24px; bottom: 24px; background: var(--ink); color: white; border-radius: 3px; padding: 14px 18px; font-size: 13px; transform: translateY(90px); opacity: 0; transition: .25s ease; z-index: 20; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr 1fr; } .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) {
+      .nav { height: 68px; padding: 0 18px; } .nav-links { display: none; } main { padding: 0 16px 40px; }
+      .hero { grid-template-columns: 1fr; } .hero-copy { padding: 42px 28px 36px; } .hero h1 { font-size: 52px; } .hero-visual { min-height: 350px; }
+      .toolbar { align-items: flex-end; } .toolbar h2 { font-size: 30px; } .filters { max-width: 220px; overflow-x: auto; justify-content: flex-end; } .filter { white-space: nowrap; }
+      .product-grid { gap: 10px; } .card-name { font-size: 15px; } .card-meta { flex-direction: column; } .card-price { margin-top: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Free delivery on orders over $75</div>
+  <header class="nav">
+    <a class="brand" href="#"><span class="brand-mark"></span>North & Found</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#products">New arrivals</a><a href="#products">Living</a><a href="#products">Objects</a><a href="#products">Journal</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" aria-label="Search" title="Search">⌕</button>
+      <button class="icon-button" aria-label="Shopping bag" title="Shopping bag">◯<span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">The considered collection</span>
+        <h1 id="heroTitle">Objects for everyday rituals.</h1>
+        <p id="heroDescription">Thoughtful essentials made from honest materials, selected to bring calm and character into the everyday.</p>
+        <div class="hero-actions"><button class="primary" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">Shop the collection</button><button class="secondary">Our story</button></div>
+      </div>
+      <div class="hero-visual">
+        <div class="product-orb"><div class="orb-inner"><div><strong id="dbName">Live from MongoDB</strong><span id="dbDetail">Current collection: my-db</span></div></div></div>
+        <div class="live-tag">Database live</div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="toolbar"><h2>New arrivals</h2><div class="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Living">Living</button><button class="filter" data-filter="Objects">Objects</button><button class="filter" data-filter="Tableware">Tableware</button></div></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
+  <div class="toast" id="toast">Added to bag</div>
+
+  <script>
+    const fallbackProducts = [
+      { name: 'Morrow Ceramic Vase', category: 'Objects', price: '$68', badge: 'New', color: '#d7c5af' },
+      { name: 'Ridge Lounge Throw', category: 'Living', price: '$92', badge: 'Popular', color: '#b9c6bb' },
+      { name: 'Kinto Serving Bowl', category: 'Tableware', price: '$54', badge: 'New', color: '#d7d7c3' },
+      { name: 'Soft Line Stool', category: 'Living', price: '$126', badge: 'Limited', color: '#c7bda9' }
+    ];
+
+    let cart = 0;
+    let allProducts = [...fallbackProducts];
+
+    function parseMongoDocument(document) {
+      if (!document) return null;
+      if (typeof document.data === 'string') {
+        try {
+          const parsed = JSON.parse(document.data);
+          return { ...document, ...parsed };
+        } catch (_) {
+          return { ...document, name: document.data };
+        }
+      }
+      return document;
+    }
+
+    async function loadMongoData() {
+      try {
+        const response = await fetch('/fetch-data', { headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error('Unable to load collection');
+        const raw = await response.json();
+        const mongoDocument = parseMongoDocument(raw);
+        if (!mongoDocument || Object.keys(mongoDocument).length === 0) return;
+
+        const name = mongoDocument.name || mongoDocument.title || mongoDocument.data || 'A newly updated piece';
+        const description = mongoDocument.description || 'This product is currently synced from MongoDB. Update its record to keep this storefront in sync.';
+        const price = mongoDocument.price ? (String(mongoDocument.price).startsWith('$') ? mongoDocument.price : '$' + mongoDocument.price) : null;
+        const category = mongoDocument.category || 'Objects';
+
+        document.getElementById('dbName').textContent = name;
+        document.getElementById('dbDetail').textContent = price ? `${category} · ${price}` : `Category: ${category}`;
+        if (mongoDocument.description) document.getElementById('heroDescription').textContent = description;
+
+        allProducts = [{ name, category, price: price || '$68', badge: 'From MongoDB', color: '#d9ff43' }, ...fallbackProducts];
+        renderProducts(mongoDocument.activeCategory || 'All');
+      } catch (error) {
+        console.warn(error);
+        renderProducts('All');
+      }
+    }
+
+    function renderProducts(filter) {
+      const grid = document.getElementById('productGrid');
+      const visible = filter === 'All' ? allProducts : allProducts.filter(product => product.category === filter);
+      grid.innerHTML = visible.map(product => `
+        <article class="card">
+          <div class="card-image" style="--card-color:${product.color}">
+            <span class="card-badge">${product.badge}</span>
+            <div class="shape">${escapeHtml(product.name)}</div>
+            <button class="add-button" aria-label="Add ${escapeHtml(product.name)} to bag" onclick="addToCart('${escapeHtml(product.name).replace(/'/g, "&#39;")}')">+</button>
+          </div>
+          <div class="card-meta"><div><div class="card-name">${escapeHtml(product.name)}</div><div class="card-category">${escapeHtml(product.category)}</div></div><div class="card-price">${escapeHtml(product.price)}</div></div>
+        </article>`).join('');
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+    }
+
+    function addToCart(name) {
+      cart += 1;
+      document.getElementById('cartCount').textContent = cart;
+      const toast = document.getElementById('toast');
+      toast.textContent = `${name} added to bag`;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        renderProducts(button.dataset.filter);
+      });
+    });
+
+    renderProducts('All');
+    loadMongoData();
+  </script>
+</body>
+</html>
